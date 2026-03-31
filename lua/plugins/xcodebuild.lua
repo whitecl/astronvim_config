@@ -17,6 +17,12 @@ return {
   },
   config = function()
     require("xcodebuild").setup {
+      project_manager = {
+        should_update_project = function(path)
+          if path:match "^prompts/" or path:match "/prompts/" then return false end
+          return true
+        end,
+      },
       -- put some options here or leave it empty to use default settings
     }
     vim.keymap.set("n", "<leader>X", "<cmd>XcodebuildPicker<cr>", { desc = "Show Xcodebuild Actions" })
